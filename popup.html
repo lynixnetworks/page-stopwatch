@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font: 14px system-ui, sans-serif; width: 290px; padding: 14px; margin: 0; }
+    h4 { margin: 0 0 8px; font-size: 13px; color: #555; text-transform: uppercase; letter-spacing: .03em; }
+    section { margin-bottom: 14px; }
+    .site { font-weight: 600; word-break: break-all; margin-bottom: 8px; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    input[type=number] { width: 70px; padding: 6px; font-size: 14px; }
+    button { padding: 6px 12px; font-size: 14px; cursor: pointer; }
+    #toggleSite { width: 100%; }
+    ul { list-style: none; margin: 0; padding: 0; max-height: 140px; overflow-y: auto; }
+    li { display: flex; justify-content: space-between; align-items: center;
+         padding: 4px 0; border-bottom: 1px solid #eee; word-break: break-all; }
+    li button { padding: 0 6px; border: none; background: none; color: #c00; font-size: 16px; }
+    .empty { color: #888; font-size: 13px; }
+    #status { color: #0a7a2f; min-height: 18px; font-size: 13px; margin-top: 6px; }
+    small { color: #666; display: block; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <section>
+    <h4>Current Website</h4>
+    <div class="site" id="siteName">-</div>
+    <button id="toggleSite" disabled>...</button>
+  </section>
+
+  <section>
+    <h4>Excluded Websites</h4>
+    <ul id="list"></ul>
+  </section>
+
+  <section>
+    <h4>Automatic Start Delay</h4>
+    <div class="row">
+      <input id="delay" type="number" min="0" max="3600" step="1" value="5">
+      <span>Seconds After Page Load</span>
+      <button id="save">Save</button>
+    </div>
+    <div id="status"></div>
+    <small>Set To 0 To Start As Soon As The Page Finishes Loading.</small>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
